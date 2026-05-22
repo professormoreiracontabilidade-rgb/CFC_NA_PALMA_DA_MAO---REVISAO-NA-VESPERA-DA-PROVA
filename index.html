@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Revisão Final CFC/FGV - Professor Moreira</title>
+<meta name="theme-color" content="#064e3b">
+<meta name="description" content="Quiz premium de revisão final para o Exame de Suficiência do CFC/FGV.">
+<link rel="manifest" href='data:application/manifest+json,{"name":"Revisão Final CFC FGV","short_name":"CFC Moreira","start_url":".","display":"standalone","background_color":"#021c14","theme_color":"#064e3b"}'>
+<style>
+*{box-sizing:border-box}
+:root{--bg1:#021c14;--bg2:#064e3b;--green:#10b981;--green2:#34d399;--glass:rgba(255,255,255,.10);--line:rgba(255,255,255,.18);--text:#f0fdf4;--muted:#b7f7d1;--red:#dc2626;--gold:#facc15}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--text);background:radial-gradient(circle at top,#0f766e 0%,#064e3b 35%,#021c14 100%);min-height:100vh}
+.app{max-width:430px;margin:0 auto;min-height:100vh;padding:14px 12px 28px}
+.header{border:1px solid var(--line);border-radius:28px;padding:22px 16px;text-align:center;background:linear-gradient(135deg,rgba(16,185,129,.28),rgba(255,255,255,.08));box-shadow:0 18px 45px rgba(0,0,0,.35);backdrop-filter:blur(12px)}
+.header h1{font-size:23px;line-height:1.12;margin:0 0 8px;font-weight:900}
+.header p{margin:0;color:var(--muted);font-size:13px;line-height:1.45}
+.badge{display:inline-block;margin-top:12px;padding:8px 12px;border-radius:999px;background:rgba(16,185,129,.22);border:1px solid rgba(52,211,153,.45);font-size:12px;font-weight:800}
+.panel{margin-top:14px;border:1px solid var(--line);border-radius:24px;padding:14px;background:var(--glass);box-shadow:0 14px 34px rgba(0,0,0,.28);backdrop-filter:blur(14px)}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.stat{background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:18px;padding:10px;text-align:center}
+.stat span{display:block;color:var(--muted);font-size:11px;font-weight:700} .stat b{font-size:17px}
+.progress-wrap{height:12px;background:rgba(255,255,255,.12);border-radius:999px;overflow:hidden;margin-top:12px;border:1px solid var(--line)} .progress{height:100%;width:0%;background:linear-gradient(90deg,var(--green),var(--gold));transition:.35s}
+.gridNums{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-top:12px}
+.num{height:28px;border-radius:9px;border:1px solid var(--line);background:#64748b;color:white;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.num.ok{background:#16a34a} .num.err{background:#dc2626} .num.current{outline:2px solid #facc15;transform:scale(1.06)}
+.question-card{animation:fade .22s ease} @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font-size:12px;font-weight:800;margin-bottom:10px}
+.pergunta{font-size:19px;font-weight:900;line-height:1.32;margin:8px 0 14px}
+.alt{width:100%;text-align:left;margin:8px 0;padding:14px 13px;border-radius:18px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.10);color:white;font-size:15px;line-height:1.35;cursor:pointer;transition:.18s;display:flex;gap:10px;align-items:flex-start}
+.alt:hover{transform:translateY(-1px);background:rgba(16,185,129,.18)} .alt.selected{border-color:#facc15;background:rgba(250,204,21,.18)} .alt.correct{border-color:#22c55e;background:rgba(34,197,94,.28)} .alt.wrong{border-color:#ef4444;background:rgba(239,68,68,.28)}
+.letter{min-width:30px;height:30px;border-radius:10px;background:rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center;font-weight:900}
+.comment{display:none;margin-top:12px;padding:13px;border-radius:18px;background:rgba(0,0,0,.25);border-left:5px solid var(--green2);font-size:14px;line-height:1.42} .comment.show{display:block}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+button{border:0;border-radius:16px;padding:13px 12px;font-weight:900;cursor:pointer;color:white;background:linear-gradient(135deg,#047857,#065f46);box-shadow:0 8px 18px rgba(0,0,0,.24);transition:.18s}
+button:hover{transform:translateY(-1px);filter:brightness(1.08)} button.secondary{background:linear-gradient(135deg,#14532d,#052e16)} button.danger{background:linear-gradient(135deg,#991b1b,#7f1d1d)} button.print{background:linear-gradient(135deg,#166534,#0f766e)} .full{width:100%;margin-top:10px} .printbox{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
+.final{display:none;text-align:center;padding:18px;border-radius:22px;background:rgba(16,185,129,.15);border:1px solid rgba(52,211,153,.35);margin-top:14px} .final h2{margin:0 0 8px;font-size:24px}
+.footer{margin-top:16px;text-align:center;border-radius:20px;padding:14px 10px;background:rgba(0,0,0,.28);border:1px solid rgba(52,211,153,.35);font-weight:900;line-height:1.45;color:#ecfdf5} .footer small{display:block;color:#bbf7d0;font-size:13px}
+#printArea{display:none}
+@media print{body{background:white;color:#111}.app{max-width:none;padding:0}.header,.panel.quizpanel,.footer,.final{display:none!important}#printArea{display:block!important;color:#111}.pitem{page-break-inside:avoid;border:1px solid #999;margin:0 0 10px;padding:10px;border-radius:8px}}
+</style></head>
+<body><div class="app">
+<div class="header"><h1>Revisão Final CFC/FGV</h1><p>100 questões rápidas, objetivas e focadas nas pegadinhas que mais reprovam.</p><div class="badge">Modo véspera de prova • App offline</div></div>
+<div class="panel quizpanel"><div class="stats"><div class="stat"><span>Tempo</span><b id="tempo">00:00</b></div><div class="stat"><span>Acertos</span><b id="acertos">0</b></div><div class="stat"><span>Erros</span><b id="erros">0</b></div></div><div class="progress-wrap"><div class="progress" id="progress"></div></div><div class="gridNums" id="gridNums"></div></div>
+<div class="panel quizpanel question-card" id="questionCard"><div class="qtop"><span id="qcount"></span><span id="statusText">Não respondida</span></div><div class="pergunta" id="pergunta"></div><div id="alternativas"></div><div class="comment" id="comentario"></div><div class="actions"><button class="secondary" onclick="voltar()">⬅ Voltar</button><button onclick="proxima()">Próxima ➡</button></div><button class="full" onclick="continuar()">Continuar de onde parou</button><button class="full danger" onclick="recomecar()">Recomeçar Quiz</button><div class="printbox"><button class="print" onclick="imprimir(true)">Imprimir PDF com respostas</button><button class="print" onclick="imprimir(false)">Imprimir PDF sem respostas</button></div></div>
+<div class="final" id="finalBox"></div><div class="footer">Curso de Contabilidade Professor Moreira<small>WhatsApp: (61) 98532-3574</small></div><div id="printArea"></div></div>
+<script>
+const questoes = [
+  {
+    "pergunta": "CPC 00: qual é o objetivo do relatório financeiro?",
+    "alternativas": [
+      "Calcular impostos",
+      "Ajudar usuários na tomada de decisões",
+      "Substituir a auditoria",
+      "Definir preço de venda"
+    ],
+    "correta": 1,
+    "comentario": "Relatório financeiro serve para decisões de investidores e credores."
+  },
+  {
+    "pergunta": "Quem são os usuários principais do relatório financeiro?",
+    "alternativas": [
+      "Governo e sindicatos",
+      "Clientes e fornecedores",
+      "Investidores e credores",
+      "Funcionários e administradores"
+    ],
+    "correta": 2,
+    "comentario": "CPC 00 prioriza investidores, credores por empréstimos e outros credores."
+  },
+  {
+    "pergunta": "A administração é usuária principal no CPC 00?",
+    "alternativas": [
+      "Sim, sempre",
+      "Não, pois obtém informações internamente",
+      "Sim, pois assina as demonstrações",
+      "Não, pois não usa contabilidade"
+    ],
+    "correta": 1,
+    "comentario": "A administração pode obter informações diretamente dentro da entidade."
+  },
+  {
+    "pergunta": "Ativo é definido como:",
+    "alternativas": [
+      "Obrigação futura",
+      "Recurso econômico presente controlado pela entidade",
+      "Valor total das receitas",
+      "Qualquer bem físico"
+    ],
+    "correta": 1,
+    "comentario": "Ativo exige recurso presente, controle e evento passado."
+  },
+  {
+    "pergunta": "Passivo é definido como:",
+    "alternativas": [
+      "Obrigação presente de transferir recurso econômico",
+      "Despesa futura provável",
+      "Dívida ainda não assumida",
+      "Patrimônio dos sócios"
+    ],
+    "correta": 0,
+    "comentario": "Passivo é obrigação presente resultante de evento passado."
+  },
+  {
+    "pergunta": "Patrimônio líquido é:",
+    "alternativas": [
+      "Receita menos despesa",
+      "Ativos após deduzir passivos",
+      "Passivos após deduzir ativos",
+      "Lucro acumulado apenas"
+    ],
+    "correta": 1,
+    "comentario": "É a participação residual nos ativos após a dedução dos passivos."
+  },
+  {
+    "pergunta": "Receita representa:",
+    "alternativas": [
+      "Aumento de ativo ou redução de passivo que aumenta o PL",
+      "Entrada de sócio no capital",
+      "Empréstimo recebido",
+      "Compra de mercadoria"
+    ],
+    "correta": 0,
+    "comentario": "Receita aumenta o patrimônio líquido, exceto contribuição dos sócios."
+  },
+  {
+    "pergunta": "Despesa representa:",
+    "alternativas": [
+      "Aumento de ativo",
+      "Redução de ativo ou aumento de passivo que reduz o PL",
+      "Integralização de capital",
+      "Empréstimo tomado"
+    ],
+    "correta": 1,
+    "comentario": "Despesa reduz o patrimônio líquido, exceto distribuição aos sócios."
+  },
+  {
+    "pergunta": "Representação fidedigna deve ser:",
+    "alternativas": [
+      "Rápida, barata e curta",
+      "Completa, neutra e isenta de erros",
+      "Comparável, verificável e bonita",
+      "Legal, fiscal e societária"
+    ],
+    "correta": 1,
+    "comentario": "A tríade clássica é completa, neutra e isenta de erros."
+  },
+  {
+    "pergunta": "As características fundamentais são:",
+    "alternativas": [
+      "Relevância e representação fidedigna",
+      "Tempestividade e custo",
+      "Comparabilidade e verificabilidade",
+      "Prudência e materialidade"
+    ],
+    "correta": 0,
+    "comentario": "Sem relevância e fidedignidade, a informação perde utilidade."
+  },
+  {
+    "pergunta": "Informação relevante possui:",
+    "alternativas": [
+      "Valor confirmatório, preditivo ou ambos",
+      "Apenas valor histórico",
+      "Apenas valor fiscal",
+      "Somente valor de mercado"
+    ],
+    "correta": 0,
+    "comentario": "Relevância é ligada à capacidade de influenciar decisões."
+  },
+  {
+    "pergunta": "Materialidade depende:",
+    "alternativas": [
+      "De percentual fixo de 10%",
+      "Da natureza ou magnitude da informação",
+      "Somente do valor monetário",
+      "Da vontade do contador"
+    ],
+    "correta": 1,
+    "comentario": "Materialidade exige julgamento pelo efeito na decisão do usuário."
+  },
+  {
+    "pergunta": "Tempestividade significa:",
+    "alternativas": [
+      "Informação sem erro",
+      "Informação a tempo de influenciar decisões",
+      "Informação auditada",
+      "Informação comparável"
+    ],
+    "correta": 1,
+    "comentario": "A informação precisa chegar em tempo útil para decisão."
+  },
+  {
+    "pergunta": "Comparabilidade permite:",
+    "alternativas": [
+      "Eliminar estimativas",
+      "Comparar semelhanças e diferenças",
+      "Evitar notas explicativas",
+      "Registrar tudo pelo custo"
+    ],
+    "correta": 1,
+    "comentario": "A comparação ajuda a identificar tendências e diferenças."
+  },
+  {
+    "pergunta": "Verificabilidade significa que:",
+    "alternativas": [
+      "Todos chegam exatamente ao mesmo valor",
+      "Observadores independentes podem corroborar a informação",
+      "A informação é sempre perfeita",
+      "Não há estimativas"
+    ],
+    "correta": 1,
+    "comentario": "Verificabilidade aumenta a confiança na informação."
+  },
+  {
+    "pergunta": "Compreensibilidade exige:",
+    "alternativas": [
+      "Excluir temas difíceis",
+      "Classificar e apresentar informações de forma clara",
+      "Usar linguagem jurídica complexa",
+      "Mostrar só o resumo"
+    ],
+    "correta": 1,
+    "comentario": "Informação complexa não deve ser omitida só por ser difícil."
+  },
+  {
+    "pergunta": "Prudência significa:",
+    "alternativas": [
+      "Superavaliar ativos",
+      "Subavaliar passivos",
+      "Cautela em condições de incerteza",
+      "Registrar apenas perdas"
+    ],
+    "correta": 2,
+    "comentario": "Prudência é cautela, sem criar viés."
+  },
+  {
+    "pergunta": "Continuidade operacional presume que a entidade:",
+    "alternativas": [
+      "Vai liquidar em breve",
+      "Continuará operando e não pretende liquidar",
+      "Vai vender todos os ativos",
+      "Não terá passivos"
+    ],
+    "correta": 1,
+    "comentario": "As demonstrações normalmente partem da continuidade."
+  },
+  {
+    "pergunta": "Se a entidade pretende liquidar, as demonstrações devem:",
+    "alternativas": [
+      "Ignorar o fato",
+      "Usar continuidade sempre",
+      "Não usar pressuposto de continuidade",
+      "Registrar apenas caixa"
+    ],
+    "correta": 2,
+    "comentario": "Sem continuidade, a base normal deixa de ser adequada."
+  },
+  {
+    "pergunta": "Demonstrações consolidadas mostram:",
+    "alternativas": [
+      "Só a controladora",
+      "Só as controladas",
+      "Grupo como uma única entidade",
+      "Cada empresa isolada"
+    ],
+    "correta": 2,
+    "comentario": "A consolidação apresenta controladora e controladas como entidade única."
+  },
+  {
+    "pergunta": "Custo é, no CPC 00:",
+    "alternativas": [
+      "Característica fundamental",
+      "Restrição generalizada da informação",
+      "Elemento patrimonial",
+      "Base obrigatória sempre"
+    ],
+    "correta": 1,
+    "comentario": "O benefício da informação deve justificar o custo."
+  },
+  {
+    "pergunta": "Custo histórico de ativo pode ser ajustado por:",
+    "alternativas": [
+      "Consumo, recebimentos e perda de recuperabilidade",
+      "Integralização de capital",
+      "Aumento do capital social",
+      "Distribuição de dividendos"
+    ],
+    "correta": 0,
+    "comentario": "O custo histórico pode refletir consumo, pagamentos recebidos e impairment."
+  },
+  {
+    "pergunta": "Desreconhecimento ocorre quando:",
+    "alternativas": [
+      "O item não atende mais à definição de ativo ou passivo",
+      "O ativo é depreciado parcialmente",
+      "Há lucro no período",
+      "A empresa troca de contador"
+    ],
+    "correta": 0,
+    "comentario": "Desreconhecer é retirar do balanço item que deixou de atender à definição."
+  },
+  {
+    "pergunta": "Um ativo deve ser desreconhecido quando:",
+    "alternativas": [
+      "Perde o controle ou potencial econômico",
+      "É usado normalmente",
+      "Possui depreciação",
+      "Ainda gera benefícios"
+    ],
+    "correta": 0,
+    "comentario": "Perda de controle ou de benefícios pode levar ao desreconhecimento."
+  },
+  {
+    "pergunta": "Estimativas razoáveis nas demonstrações:",
+    "alternativas": [
+      "São proibidas",
+      "São parte essencial da informação financeira",
+      "Eliminam notas explicativas",
+      "Tornam o ativo inexistente"
+    ],
+    "correta": 1,
+    "comentario": "Estimativas podem ser usadas se explicadas claramente."
+  },
+  {
+    "pergunta": "DRE evidencia principalmente:",
+    "alternativas": [
+      "Fluxos de caixa",
+      "Resultado do período",
+      "Mutação do patrimônio líquido",
+      "Valor adicionado"
+    ],
+    "correta": 1,
+    "comentario": "A DRE mostra receitas, despesas e o resultado."
+  },
+  {
+    "pergunta": "Receita líquida é obtida após deduzir da receita bruta:",
+    "alternativas": [
+      "Ativos não circulantes",
+      "Deduções, abatimentos e tributos sobre vendas",
+      "Dividendos",
+      "Depreciação acumulada"
+    ],
+    "correta": 1,
+    "comentario": "Receita líquida vem após deduções da receita bruta."
+  },
+  {
+    "pergunta": "Lucro bruto é:",
+    "alternativas": [
+      "Receita líquida menos custo das vendas",
+      "Ativo menos passivo",
+      "Caixa menos bancos",
+      "Receita menos dividendos"
+    ],
+    "correta": 0,
+    "comentario": "Na DRE, lucro bruto = receita líquida - custo das vendas."
+  },
+  {
+    "pergunta": "DFC apresenta:",
+    "alternativas": [
+      "Entradas e saídas de caixa e equivalentes",
+      "Apenas lucro líquido",
+      "Somente patrimônio líquido",
+      "Somente receitas"
+    ],
+    "correta": 0,
+    "comentario": "A DFC explica a movimentação de caixa."
+  },
+  {
+    "pergunta": "Na DFC, atividades operacionais envolvem:",
+    "alternativas": [
+      "Atividades principais geradoras de receita",
+      "Compra de controlada apenas",
+      "Emissão de ações apenas",
+      "Pagamento de dividendos apenas"
+    ],
+    "correta": 0,
+    "comentario": "Operacional vem da atividade principal da entidade."
+  },
+  {
+    "pergunta": "Na DFC, compra de imobilizado é atividade:",
+    "alternativas": [
+      "Operacional",
+      "Investimento",
+      "Financiamento",
+      "Patrimonial"
+    ],
+    "correta": 1,
+    "comentario": "Aquisição de imobilizado é fluxo de investimento."
+  },
+  {
+    "pergunta": "Na DFC, empréstimo tomado é atividade:",
+    "alternativas": [
+      "Investimento",
+      "Financiamento",
+      "Operacional",
+      "Resultado"
+    ],
+    "correta": 1,
+    "comentario": "Captação de empréstimo é fluxo de financiamento."
+  },
+  {
+    "pergunta": "Método indireto da DFC parte do:",
+    "alternativas": [
+      "Lucro líquido",
+      "Saldo de fornecedores",
+      "Capital social",
+      "Estoque final"
+    ],
+    "correta": 0,
+    "comentario": "No método indireto, ajusta-se o lucro líquido."
+  },
+  {
+    "pergunta": "DMPL mostra:",
+    "alternativas": [
+      "Movimentações do patrimônio líquido",
+      "Apenas caixa",
+      "Apenas estoques",
+      "Somente receitas operacionais"
+    ],
+    "correta": 0,
+    "comentario": "DMPL evidencia mudanças nas contas do PL."
+  },
+  {
+    "pergunta": "Integralização de capital afeta:",
+    "alternativas": [
+      "Patrimônio líquido",
+      "Despesa financeira",
+      "Custo das vendas",
+      "Receita operacional"
+    ],
+    "correta": 0,
+    "comentario": "A integralização aumenta o capital/PL."
+  },
+  {
+    "pergunta": "Dividendos distribuídos reduzem:",
+    "alternativas": [
+      "Ativo imobilizado",
+      "Patrimônio líquido",
+      "Receita líquida",
+      "Custo do estoque"
+    ],
+    "correta": 1,
+    "comentario": "Dividendos reduzem lucros acumulados/reservas no PL."
+  },
+  {
+    "pergunta": "DVA evidencia:",
+    "alternativas": [
+      "Valor adicionado gerado e distribuído",
+      "Somente lucro por ação",
+      "Somente fluxo de caixa",
+      "Somente impostos a pagar"
+    ],
+    "correta": 0,
+    "comentario": "A DVA mostra geração e distribuição de riqueza."
+  },
+  {
+    "pergunta": "Na DVA, empregados recebem valor por:",
+    "alternativas": [
+      "Salários e benefícios",
+      "Dividendos",
+      "Juros sobre empréstimos",
+      "Depreciação"
+    ],
+    "correta": 0,
+    "comentario": "Remuneração de pessoal é distribuição aos empregados."
+  },
+  {
+    "pergunta": "Na DVA, governo recebe valor por:",
+    "alternativas": [
+      "Tributos",
+      "Lucros retidos",
+      "Depreciação",
+      "Custo de estoque"
+    ],
+    "correta": 0,
+    "comentario": "Tributos representam distribuição ao governo."
+  },
+  {
+    "pergunta": "NBC TG 26 trata principalmente de:",
+    "alternativas": [
+      "Apresentação das demonstrações contábeis",
+      "Estoques",
+      "Imobilizado",
+      "Impairment"
+    ],
+    "correta": 0,
+    "comentario": "A NBC TG 26 disciplina apresentação das demonstrações."
+  },
+  {
+    "pergunta": "Conjunto completo de demonstrações inclui:",
+    "alternativas": [
+      "BP, DRE, DRA, DMPL, DFC e notas",
+      "Somente DRE",
+      "Somente BP e DRE",
+      "Apenas livro diário"
+    ],
+    "correta": 0,
+    "comentario": "O conjunto completo inclui demonstrações e notas explicativas."
+  },
+  {
+    "pergunta": "Notas explicativas servem para:",
+    "alternativas": [
+      "Substituir demonstrações",
+      "Detalhar políticas e informações relevantes",
+      "Registrar lançamentos",
+      "Apurar impostos"
+    ],
+    "correta": 1,
+    "comentario": "Notas complementam e explicam as demonstrações."
+  },
+  {
+    "pergunta": "CPC 27 trata de:",
+    "alternativas": [
+      "Ativo imobilizado",
+      "Estoques",
+      "Intangível",
+      "Receita"
+    ],
+    "correta": 0,
+    "comentario": "CPC 27 é Imobilizado."
+  },
+  {
+    "pergunta": "Imobilizado é usado para:",
+    "alternativas": [
+      "Venda imediata",
+      "Produção, fornecimento, aluguel ou administração",
+      "Aplicação financeira",
+      "Pagamento de dívidas"
+    ],
+    "correta": 1,
+    "comentario": "Imobilizado é ativo tangível mantido para uso."
+  },
+  {
+    "pergunta": "Depreciação é:",
+    "alternativas": [
+      "Alocação sistemática do valor depreciável",
+      "Perda total imediata",
+      "Entrada de caixa",
+      "Aumento de ativo"
+    ],
+    "correta": 0,
+    "comentario": "Depreciação distribui o valor depreciável ao longo da vida útil."
+  },
+  {
+    "pergunta": "Terreno normalmente:",
+    "alternativas": [
+      "É depreciado",
+      "Não é depreciado",
+      "Sempre vira estoque",
+      "Sempre sofre amortização"
+    ],
+    "correta": 1,
+    "comentario": "Terrenos geralmente têm vida útil indefinida."
+  },
+  {
+    "pergunta": "Valor depreciável é:",
+    "alternativas": [
+      "Custo menos valor residual",
+      "Receita menos despesa",
+      "Ativo menos passivo",
+      "Caixa menos bancos"
+    ],
+    "correta": 0,
+    "comentario": "É a base de cálculo da depreciação."
+  },
+  {
+    "pergunta": "Vida útil deve ser revisada:",
+    "alternativas": [
+      "Nunca",
+      "Ao menos ao fim de cada exercício",
+      "Apenas na compra",
+      "Só quando vender"
+    ],
+    "correta": 1,
+    "comentario": "Estimativas de vida útil e valor residual devem ser revisadas."
+  },
+  {
+    "pergunta": "CPC 01 trata de:",
+    "alternativas": [
+      "Redução ao valor recuperável",
+      "Estoques",
+      "DVA",
+      "Ética profissional"
+    ],
+    "correta": 0,
+    "comentario": "CPC 01 é impairment."
+  },
+  {
+    "pergunta": "Valor recuperável é o maior entre:",
+    "alternativas": [
+      "Valor justo líquido de despesa de venda e valor em uso",
+      "Custo e depreciação",
+      "Lucro e caixa",
+      "Receita e despesa"
+    ],
+    "correta": 0,
+    "comentario": "Recuperável é o maior entre valor em uso e valor justo líquido de venda."
+  },
+  {
+    "pergunta": "Perda por impairment ocorre quando:",
+    "alternativas": [
+      "Valor contábil excede valor recuperável",
+      "Valor recuperável excede valor contábil",
+      "Há lucro no período",
+      "Há aumento do PL"
+    ],
+    "correta": 0,
+    "comentario": "Se o ativo está acima do recuperável, reconhece-se perda."
+  },
+  {
+    "pergunta": "CPC 31 trata de:",
+    "alternativas": [
+      "Ativo não circulante mantido para venda e operação descontinuada",
+      "Instrumentos financeiros",
+      "Estoques",
+      "Caixa"
+    ],
+    "correta": 0,
+    "comentario": "CPC 31 regula ativos mantidos para venda."
+  },
+  {
+    "pergunta": "Ativo mantido para venda deve estar:",
+    "alternativas": [
+      "Disponível para venda imediata e venda altamente provável",
+      "Totalmente depreciado",
+      "Sem comprador possível",
+      "Em uso permanente"
+    ],
+    "correta": 0,
+    "comentario": "A classificação exige disponibilidade imediata e alta probabilidade de venda."
+  },
+  {
+    "pergunta": "Ativo mantido para venda é mensurado pelo:",
+    "alternativas": [
+      "Menor entre valor contábil e valor justo líquido de despesas de venda",
+      "Maior entre custo e receita",
+      "Valor de aquisição sempre",
+      "Valor sentimental"
+    ],
+    "correta": 0,
+    "comentario": "CPC 31 usa o menor valor."
+  },
+  {
+    "pergunta": "Ativo mantido para venda:",
+    "alternativas": [
+      "Continua depreciando normalmente",
+      "Deixa de ser depreciado",
+      "É sempre estoque",
+      "É sempre intangível"
+    ],
+    "correta": 1,
+    "comentario": "Após classificado, não se deprecia."
+  },
+  {
+    "pergunta": "CPC 16 trata de:",
+    "alternativas": [
+      "Estoques",
+      "Imobilizado",
+      "DFC",
+      "Auditoria"
+    ],
+    "correta": 0,
+    "comentario": "CPC 16 é Estoques."
+  },
+  {
+    "pergunta": "Estoque deve ser mensurado pelo:",
+    "alternativas": [
+      "Menor entre custo e valor realizável líquido",
+      "Maior entre custo e venda",
+      "Preço de venda sempre",
+      "Valor justo sempre"
+    ],
+    "correta": 0,
+    "comentario": "A regra é menor entre custo e VRL."
+  },
+  {
+    "pergunta": "Valor realizável líquido é:",
+    "alternativas": [
+      "Preço estimado de venda menos custos para concluir e vender",
+      "Custo histórico bruto",
+      "Valor de compra sem frete",
+      "Lucro líquido"
+    ],
+    "correta": 0,
+    "comentario": "VRL considera venda estimada menos custos necessários."
+  },
+  {
+    "pergunta": "Frete de compra de mercadoria para estoque:",
+    "alternativas": [
+      "Integra o custo do estoque",
+      "É sempre despesa financeira",
+      "Vai para PL",
+      "É receita"
+    ],
+    "correta": 0,
+    "comentario": "Custos para trazer o estoque à condição/local integram o custo."
+  },
+  {
+    "pergunta": "Perdas anormais de estoque devem ser:",
+    "alternativas": [
+      "Incluídas no custo",
+      "Reconhecidas como despesa",
+      "Ativadas no imobilizado",
+      "Registradas como receita"
+    ],
+    "correta": 1,
+    "comentario": "Perdas anormais não compõem custo do estoque."
+  },
+  {
+    "pergunta": "Intangível é ativo:",
+    "alternativas": [
+      "Monetário físico",
+      "Não monetário identificável sem substância física",
+      "Sempre financeiro",
+      "Sempre estoque"
+    ],
+    "correta": 1,
+    "comentario": "Intangível é identificável e sem substância física."
+  },
+  {
+    "pergunta": "Marca gerada internamente normalmente:",
+    "alternativas": [
+      "É reconhecida como intangível",
+      "Não é reconhecida como ativo intangível",
+      "É estoque",
+      "É passivo"
+    ],
+    "correta": 1,
+    "comentario": "Marcas geradas internamente geralmente não são reconhecidas."
+  },
+  {
+    "pergunta": "Amortização aplica-se a intangível com:",
+    "alternativas": [
+      "Vida útil definida",
+      "Vida útil indefinida sempre",
+      "Valor residual alto",
+      "Ausência de controle"
+    ],
+    "correta": 0,
+    "comentario": "Intangível com vida definida é amortizado."
+  },
+  {
+    "pergunta": "Equivalência patrimonial é aplicada em:",
+    "alternativas": [
+      "Investimentos em coligadas e controladas conforme norma",
+      "Estoque de mercadorias",
+      "Caixa pequeno",
+      "Fornecedores"
+    ],
+    "correta": 0,
+    "comentario": "MEP ajusta investimento pelo PL da investida."
+  },
+  {
+    "pergunta": "Pelo MEP, lucro da investida gera na investidora:",
+    "alternativas": [
+      "Receita de equivalência patrimonial",
+      "Despesa de aluguel",
+      "Redução do investimento",
+      "Passivo fiscal sempre"
+    ],
+    "correta": 0,
+    "comentario": "A participação no lucro aumenta investimento e resultado de equivalência."
+  },
+  {
+    "pergunta": "Auditoria independente tem como objetivo:",
+    "alternativas": [
+      "Garantir ausência total de fraudes",
+      "Aumentar o grau de confiança nas demonstrações",
+      "Elaborar a contabilidade",
+      "Definir preço de ações"
+    ],
+    "correta": 1,
+    "comentario": "Auditoria emite opinião para aumentar confiança dos usuários."
+  },
+  {
+    "pergunta": "Opinião sem ressalva significa:",
+    "alternativas": [
+      "Demonstrações estão adequadas, em todos os aspectos relevantes",
+      "Empresa não tem riscos",
+      "Não há fraudes possíveis",
+      "Lucro é garantido"
+    ],
+    "correta": 0,
+    "comentario": "Sem ressalva indica apresentação adequada conforme estrutura aplicável."
+  },
+  {
+    "pergunta": "Evidência de auditoria deve ser:",
+    "alternativas": [
+      "Suficiente e apropriada",
+      "Apenas verbal",
+      "Sempre externa",
+      "Sempre absoluta"
+    ],
+    "correta": 0,
+    "comentario": "Suficiência é quantidade; apropriação é qualidade."
+  },
+  {
+    "pergunta": "Ceticismo profissional exige:",
+    "alternativas": [
+      "Acreditar em tudo",
+      "Postura questionadora",
+      "Ignorar evidências",
+      "Confiar só na administração"
+    ],
+    "correta": 1,
+    "comentario": "Auditor deve manter mente questionadora e alerta."
+  },
+  {
+    "pergunta": "Ética profissional exige principalmente:",
+    "alternativas": [
+      "Sigilo, competência, integridade e objetividade",
+      "Lucro máximo",
+      "Publicidade agressiva",
+      "Promessa de aprovação"
+    ],
+    "correta": 0,
+    "comentario": "Princípios éticos orientam a conduta do contador."
+  },
+  {
+    "pergunta": "Perícia contábil serve para:",
+    "alternativas": [
+      "Produzir prova técnica contábil",
+      "Substituir sentença",
+      "Criar lei tributária",
+      "Emitir nota fiscal"
+    ],
+    "correta": 0,
+    "comentario": "A perícia fornece prova técnica para decisão."
+  },
+  {
+    "pergunta": "Laudo pericial é elaborado por:",
+    "alternativas": [
+      "Perito do juízo",
+      "Assistente técnico sempre",
+      "Advogado",
+      "Parte interessada"
+    ],
+    "correta": 0,
+    "comentario": "O perito nomeado apresenta laudo pericial."
+  },
+  {
+    "pergunta": "Parecer técnico é elaborado por:",
+    "alternativas": [
+      "Assistente técnico",
+      "Juiz",
+      "Cartório",
+      "Auditor fiscal"
+    ],
+    "correta": 0,
+    "comentario": "O assistente técnico apresenta parecer técnico."
+  },
+  {
+    "pergunta": "Contabilidade pública registra:",
+    "alternativas": [
+      "Patrimônio público e execução orçamentária",
+      "Somente lucro líquido",
+      "Apenas folha de pagamento",
+      "Somente vendas"
+    ],
+    "correta": 0,
+    "comentario": "No setor público há foco patrimonial e orçamentário."
+  },
+  {
+    "pergunta": "Receita orçamentária pública passa por:",
+    "alternativas": [
+      "Previsão, lançamento, arrecadação e recolhimento",
+      "Empenho, liquidação e pagamento",
+      "Compra, venda e lucro",
+      "Depreciação e amortização"
+    ],
+    "correta": 0,
+    "comentario": "Esses são estágios clássicos da receita pública."
+  },
+  {
+    "pergunta": "Despesa orçamentária pública passa por:",
+    "alternativas": [
+      "Empenho, liquidação e pagamento",
+      "Previsão e recolhimento",
+      "Receita e lucro",
+      "Venda e baixa"
+    ],
+    "correta": 0,
+    "comentario": "A despesa segue empenho, liquidação e pagamento."
+  },
+  {
+    "pergunta": "Empenho é:",
+    "alternativas": [
+      "Reserva de dotação para obrigação",
+      "Pagamento final",
+      "Entrada de dinheiro",
+      "Cancelamento de receita"
+    ],
+    "correta": 0,
+    "comentario": "Empenho cria obrigação orçamentária dentro da dotação."
+  },
+  {
+    "pergunta": "Liquidação da despesa verifica:",
+    "alternativas": [
+      "Direito adquirido pelo credor",
+      "Saldo bancário pessoal",
+      "Lucro do período",
+      "Valor de mercado"
+    ],
+    "correta": 0,
+    "comentario": "Na liquidação verifica-se objeto, valor e credor."
+  },
+  {
+    "pergunta": "PCASP classifica contas por:",
+    "alternativas": [
+      "Natureza da informação contábil",
+      "Cor do balancete",
+      "Tipo de fornecedor",
+      "Número de empregados"
+    ],
+    "correta": 0,
+    "comentario": "PCASP organiza contas patrimoniais, orçamentárias e de controle."
+  },
+  {
+    "pergunta": "Custos diretos são:",
+    "alternativas": [
+      "Atribuídos diretamente ao produto",
+      "Sempre fixos",
+      "Sempre administrativos",
+      "Nunca mensuráveis"
+    ],
+    "correta": 0,
+    "comentario": "Custo direto é identificado diretamente no objeto de custo."
+  },
+  {
+    "pergunta": "Custos indiretos precisam de:",
+    "alternativas": [
+      "Critério de rateio",
+      "Venda imediata",
+      "Registro no PL",
+      "Baixa no caixa"
+    ],
+    "correta": 0,
+    "comentario": "Indiretos não são apropriados diretamente."
+  },
+  {
+    "pergunta": "Custo fixo total, no curto prazo:",
+    "alternativas": [
+      "Não varia com volume dentro da faixa relevante",
+      "Sempre aumenta por unidade",
+      "É igual à receita",
+      "Nunca existe"
+    ],
+    "correta": 0,
+    "comentario": "Fixo total permanece estável dentro da faixa relevante."
+  },
+  {
+    "pergunta": "Custo variável total:",
+    "alternativas": [
+      "Varia conforme volume produzido",
+      "É sempre igual ao aluguel",
+      "Não muda com produção",
+      "É patrimônio líquido"
+    ],
+    "correta": 0,
+    "comentario": "Variável acompanha o nível de atividade."
+  },
+  {
+    "pergunta": "Margem de contribuição é:",
+    "alternativas": [
+      "Preço de venda menos custos e despesas variáveis",
+      "Lucro líquido dividido por ativo",
+      "Ativo menos passivo",
+      "Receita menos impostos apenas"
+    ],
+    "correta": 0,
+    "comentario": "MC mostra quanto sobra para cobrir fixos e lucro."
+  },
+  {
+    "pergunta": "Ponto de equilíbrio ocorre quando:",
+    "alternativas": [
+      "Receita total iguala custos e despesas totais",
+      "Lucro é máximo",
+      "Caixa é zero",
+      "Estoque é vendido"
+    ],
+    "correta": 0,
+    "comentario": "No equilíbrio, lucro é zero."
+  },
+  {
+    "pergunta": "Matemática financeira: juros compostos calculam juros sobre:",
+    "alternativas": [
+      "Capital inicial e juros acumulados",
+      "Somente capital inicial",
+      "Somente inflação",
+      "Somente lucro"
+    ],
+    "correta": 0,
+    "comentario": "Nos compostos há juros sobre juros."
+  },
+  {
+    "pergunta": "Valor presente é:",
+    "alternativas": [
+      "Valor de hoje de fluxo futuro descontado",
+      "Valor final sem desconto",
+      "Lucro líquido",
+      "Capital social"
+    ],
+    "correta": 0,
+    "comentario": "VP traz fluxos futuros à data atual."
+  },
+  {
+    "pergunta": "Taxa efetiva é:",
+    "alternativas": [
+      "Taxa realmente aplicada no período",
+      "Taxa apenas nominal sem capitalização",
+      "Taxa proibida",
+      "Taxa fiscal"
+    ],
+    "correta": 0,
+    "comentario": "Taxa efetiva reflete a capitalização do período."
+  },
+  {
+    "pergunta": "Liquidez corrente é:",
+    "alternativas": [
+      "Ativo circulante dividido por passivo circulante",
+      "PL dividido por ativo",
+      "Lucro dividido por vendas",
+      "Caixa dividido por estoque"
+    ],
+    "correta": 0,
+    "comentario": "Mede capacidade de pagar obrigações de curto prazo."
+  },
+  {
+    "pergunta": "Liquidez seca exclui:",
+    "alternativas": [
+      "Estoques do ativo circulante",
+      "Caixa",
+      "Passivo circulante",
+      "Clientes"
+    ],
+    "correta": 0,
+    "comentario": "Liquidez seca retira estoques por serem menos líquidos."
+  },
+  {
+    "pergunta": "Endividamento indica:",
+    "alternativas": [
+      "Participação de capitais de terceiros",
+      "Apenas lucro",
+      "Somente caixa",
+      "Preço de venda"
+    ],
+    "correta": 0,
+    "comentario": "Mostra dependência de recursos de terceiros."
+  },
+  {
+    "pergunta": "ROE mede:",
+    "alternativas": [
+      "Retorno sobre patrimônio líquido",
+      "Liquidez imediata",
+      "Giro de estoque",
+      "Valor adicionado"
+    ],
+    "correta": 0,
+    "comentario": "ROE relaciona lucro ao patrimônio líquido."
+  },
+  {
+    "pergunta": "Giro do ativo mede:",
+    "alternativas": [
+      "Eficiência das vendas em relação ao ativo",
+      "Prazo de fornecedores",
+      "Custo fixo",
+      "Impairment"
+    ],
+    "correta": 0,
+    "comentario": "Giro = vendas/ativo médio, em essência."
+  },
+  {
+    "pergunta": "Análise vertical mostra:",
+    "alternativas": [
+      "Participação percentual de cada item em uma base",
+      "Evolução entre períodos",
+      "Somente índices de liquidez",
+      "Fluxo de caixa"
+    ],
+    "correta": 0,
+    "comentario": "Vertical compara cada conta com um total-base."
+  },
+  {
+    "pergunta": "Análise horizontal mostra:",
+    "alternativas": [
+      "Evolução dos valores ao longo do tempo",
+      "Composição em um único período",
+      "Apenas lucro bruto",
+      "Somente notas"
+    ],
+    "correta": 0,
+    "comentario": "Horizontal evidencia variações entre períodos."
+  },
+  {
+    "pergunta": "Reserva legal é formada a partir do:",
+    "alternativas": [
+      "Lucro líquido, conforme limites legais",
+      "Ativo imobilizado",
+      "Passivo circulante",
+      "Estoque final"
+    ],
+    "correta": 0,
+    "comentario": "Reserva legal é destinação do lucro."
+  },
+  {
+    "pergunta": "Ajuste de avaliação patrimonial fica no:",
+    "alternativas": [
+      "Patrimônio líquido",
+      "Passivo circulante",
+      "Receita bruta",
+      "Custo das vendas"
+    ],
+    "correta": 0,
+    "comentario": "AAP é conta do patrimônio líquido."
+  },
+  {
+    "pergunta": "ORA significa:",
+    "alternativas": [
+      "Outros Resultados Abrangentes",
+      "Operação de Receita Ativa",
+      "Orçamento Real Anual",
+      "Obrigação Realizada Acumulada"
+    ],
+    "correta": 0,
+    "comentario": "ORA integra resultado abrangente, não necessariamente DRE."
+  },
+  {
+    "pergunta": "DRA evidencia:",
+    "alternativas": [
+      "Resultado abrangente total",
+      "Somente fluxo de caixa",
+      "Somente estoque",
+      "Apenas impostos"
+    ],
+    "correta": 0,
+    "comentario": "DRA soma lucro líquido e outros resultados abrangentes."
+  },
+  {
+    "pergunta": "Essência sobre a forma significa:",
+    "alternativas": [
+      "Contabilizar conforme realidade econômica",
+      "Seguir só o contrato escrito",
+      "Ignorar riscos",
+      "Registrar só forma jurídica"
+    ],
+    "correta": 0,
+    "comentario": "A representação fidedigna exige refletir a essência econômica."
+  }
+];
+const STORAGE_KEY="quiz_cfc_moreira_100_v1";let atual=0;let respostas=Array(questoes.length).fill(null);let inicio=Date.now();let segundosSalvos=0;let timer=null;
+function salvar(){localStorage.setItem(STORAGE_KEY,JSON.stringify({atual,respostas,segundos:segundosSalvos+Math.floor((Date.now()-inicio)/1000)}));}
+function carregar(){const data=localStorage.getItem(STORAGE_KEY);if(data){try{const obj=JSON.parse(data);atual=obj.atual||0;respostas=obj.respostas||Array(questoes.length).fill(null);segundosSalvos=obj.segundos||0;}catch(e){}}inicio=Date.now();}
+function continuar(){carregar();render();}
+function recomecar(){if(confirm("Deseja apagar o progresso e recomeçar?")){localStorage.removeItem(STORAGE_KEY);atual=0;respostas=Array(questoes.length).fill(null);segundosSalvos=0;inicio=Date.now();render();}}
+function iniciarTimer(){if(timer)clearInterval(timer);timer=setInterval(()=>{const total=segundosSalvos+Math.floor((Date.now()-inicio)/1000);document.getElementById("tempo").textContent=String(Math.floor(total/60)).padStart(2,"0")+":"+String(total%60).padStart(2,"0");salvar();},1000);}
+function calc(){let ac=0,er=0,resp=0;respostas.forEach((r,i)=>{if(r!==null){resp++;if(r===questoes[i].correta)ac++;else er++;}});return {ac,er,resp};}
+function renderGrid(){const grid=document.getElementById("gridNums");grid.innerHTML="";respostas.forEach((r,i)=>{const d=document.createElement("div");d.className="num";if(r!==null)d.classList.add(r===questoes[i].correta?"ok":"err");if(i===atual)d.classList.add("current");d.textContent=i+1;d.onclick=()=>{atual=i;render();};grid.appendChild(d);});}
+function render(){const q=questoes[atual];const c=calc();document.getElementById("acertos").textContent=c.ac;document.getElementById("erros").textContent=c.er;document.getElementById("progress").style.width=(c.resp/questoes.length*100)+"%";document.getElementById("qcount").textContent="Questão "+(atual+1)+" de "+questoes.length;document.getElementById("statusText").textContent=respostas[atual]===null?"Não respondida":(respostas[atual]===q.correta?"Acertou":"Errou");document.getElementById("pergunta").textContent=q.pergunta;const alts=document.getElementById("alternativas");alts.innerHTML="";q.alternativas.forEach((a,i)=>{const b=document.createElement("button");b.className="alt";if(respostas[atual]!==null){if(i===q.correta)b.classList.add("correct");if(i===respostas[atual]&&i!==q.correta)b.classList.add("wrong");if(i===respostas[atual])b.classList.add("selected");}b.innerHTML='<span class="letter">'+String.fromCharCode(65+i)+'</span><span>'+a+'</span>';b.onclick=()=>responder(i);alts.appendChild(b);});const com=document.getElementById("comentario");com.innerHTML="<b>Comentário:</b> "+q.comentario;com.className="comment"+(respostas[atual]!==null?" show":"");renderGrid();renderFinal();salvar();}
+function responder(i){respostas[atual]=i;render();}
+function proxima(){if(atual<questoes.length-1){atual++;render();}else renderFinal(true);}
+function voltar(){if(atual>0){atual--;render();}}
+function renderFinal(force=false){const c=calc();const box=document.getElementById("finalBox");if(c.resp===questoes.length||force){const perc=Math.round((c.ac/questoes.length)*100);let msg=perc>=80?"Excelente! Revisão forte para a prova.":perc>=60?"Bom resultado! Revise os erros para subir rápido.":"Atenção: refaça as questões vermelhas antes da prova.";box.style.display="block";box.innerHTML="<h2>Desempenho final</h2><p><b>"+c.ac+"</b> acertos e <b>"+c.er+"</b> erros.</p><p>Percentual: <b>"+perc+"%</b></p><p>"+msg+"</p>";}else box.style.display="none";}
+function imprimir(comRespostas){const area=document.getElementById("printArea");let h="<h1>Revisão Final CFC/FGV - Professor Moreira</h1><p>Curso de Contabilidade Professor Moreira - WhatsApp: (61) 98532-3574</p>";questoes.forEach((q,i)=>{h+='<div class="pitem"><b>'+(i+1)+'. '+q.pergunta+'</b><ol type="A">';q.alternativas.forEach(a=>h+='<li>'+a+'</li>');h+='</ol>';if(comRespostas)h+='<p><b>Gabarito:</b> '+String.fromCharCode(65+q.correta)+' — '+q.alternativas[q.correta]+'</p><p><b>Comentário:</b> '+q.comentario+'</p>';h+='</div>';});area.innerHTML=h;setTimeout(()=>window.print(),200);}
+if("serviceWorker" in navigator){const sw=`self.addEventListener('install',e=>self.skipWaiting());self.addEventListener('fetch',e=>e.respondWith(fetch(e.request).catch(()=>caches.match(e.request))));`;const blob=new Blob([sw],{type:"text/javascript"});navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(()=>{});}
+carregar();render();iniciarTimer();
+</script></body></html>
